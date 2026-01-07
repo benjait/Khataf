@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "خطاف - Khattaf",
+    "slug": "khattaf-passenger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a4d7c"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.khattaf.passenger",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نحتاج موقعك باش نلقاو ليك تاكسي قريب",
+        "NSLocationAlwaysUsageDescription": "نحتاج موقعك باش نتابعو الرحلة ديالك",
+        "UIBackgroundModes": ["location", "fetch"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1a4d7c"
+      },
+      "package": "ma.khattaf.passenger",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-location",
+      [
+        "expo-notifications",
+        {
+          "sounds": ["./assets/sounds/notification.wav"]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "khattaf-passenger"
+      }
+    }
+  }
+}

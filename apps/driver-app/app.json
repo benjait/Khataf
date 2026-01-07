@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "خطاف سائق - Khattaf Driver",
+    "slug": "khattaf-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a4d7c"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.khattaf.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نحتاج موقعك باش نوريو للركاب فين راك",
+        "NSLocationAlwaysUsageDescription": "نحتاج موقعك باش نتابعو الرحلة",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "نحتاج موقعك باش نوريو للركاب فين راك",
+        "UIBackgroundModes": ["location", "fetch", "remote-notification"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1a4d7c"
+      },
+      "package": "ma.khattaf.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "نحتاج موقعك باش نوريو للركاب فين راك",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": ["./assets/sounds/new-ride.wav"]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "khattaf-driver"
+      }
+    }
+  }
+}

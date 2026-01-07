@@ -1,0 +1,197 @@
+{
+  "app": {
+    "name": "Khattaf",
+    "tagline": "Arrive Safely"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "done": "Done",
+    "next": "Next",
+    "back": "Back",
+    "search": "Search",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "continue": "Continue"
+  },
+  "auth": {
+    "welcome": "Welcome to Khattaf",
+    "phoneNumber": "Phone Number",
+    "phoneHint": "Enter your number",
+    "phonePlaceholder": "06XX XXX XXX",
+    "sendCode": "Send Code",
+    "verifyCode": "Enter Code",
+    "codeHint": "We sent a code to {{phone}}",
+    "codePlaceholder": "X X X X X X",
+    "verify": "Verify",
+    "resendCode": "Didn't receive? Resend",
+    "resendIn": "Resend in {{seconds}}s",
+    "invalidPhone": "Invalid number",
+    "invalidCode": "Invalid code"
+  },
+  "register": {
+    "title": "Create Your Account",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email (optional)",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "language": "Language",
+    "complete": "Complete Registration"
+  },
+  "home": {
+    "greeting": "Hello {{name}}",
+    "whereToGo": "Where to?",
+    "searchPlaceholder": "Search for a place...",
+    "currentLocation": "Current Location",
+    "savedPlaces": "Saved Places",
+    "recentPlaces": "Recent Places",
+    "home": "Home",
+    "work": "Work",
+    "addPlace": "Add Place"
+  },
+  "ride": {
+    "requestRide": "Request a Ride",
+    "pickupLocation": "Pickup Location",
+    "dropoffLocation": "Where to?",
+    "estimatedPrice": "Estimated Price",
+    "suggestedPrice": "Suggested Price",
+    "yourOffer": "Your Offer",
+    "distance": "Distance",
+    "duration": "Duration",
+    "findDriver": "Find Driver",
+    "searching": "Finding drivers...",
+    "noDrivers": "No drivers available",
+    "driverFound": "Driver found!",
+    "driverArriving": "Driver is on the way...",
+    "driverArrived": "Driver has arrived!",
+    "inProgress": "On the way",
+    "completed": "You've arrived!",
+    "cancelled": "Cancelled",
+    "eta": "Arriving in {{minutes}} min",
+    "passengers": "Passengers",
+    "luggage": "I have luggage",
+    "preferWomen": "Prefer women driver"
+  },
+  "driver": {
+    "driver": "Driver",
+    "rating": "Rating",
+    "trips": "trips",
+    "vehicle": "Vehicle",
+    "plateNumber": "Plate",
+    "callDriver": "Call",
+    "messageDriver": "Message",
+    "cancel": "Cancel Ride"
+  },
+  "offers": {
+    "title": "Driver Offers",
+    "offer": "Offer",
+    "accept": "Accept",
+    "decline": "Decline",
+    "price": "Price",
+    "arrival": "Arrival",
+    "noOffers": "No offers yet",
+    "waiting": "Waiting for offers..."
+  },
+  "payment": {
+    "title": "Payment",
+    "cash": "Cash",
+    "card": "Card",
+    "cashplus": "Cash Plus",
+    "inwiMoney": "Inwi Money",
+    "wallet": "Wallet",
+    "addCard": "Add Card",
+    "total": "Total",
+    "tip": "Tip",
+    "receipt": "Receipt"
+  },
+  "safety": {
+    "title": "Safety",
+    "shareRide": "Share Ride",
+    "shareWith": "Share with",
+    "emergencyContacts": "Emergency Contacts",
+    "addContact": "Add Contact",
+    "sos": "Emergency SOS",
+    "sosConfirm": "Confirm emergency alert?",
+    "sosTriggered": "Alert sent",
+    "tripRecording": "Trip Recording",
+    "recordTrip": "Record Trip",
+    "womenDrivers": "Women Drivers",
+    "trustedDriver": "Verified Driver"
+  },
+  "rating": {
+    "title": "Rate Your Ride",
+    "howWas": "How was your ride?",
+    "comment": "Comment",
+    "commentPlaceholder": "Leave a comment (optional)",
+    "submit": "Submit",
+    "thanks": "Thanks for your feedback!"
+  },
+  "history": {
+    "title": "Ride History",
+    "noRides": "No rides yet",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "viewDetails": "View Details"
+  },
+  "profile": {
+    "title": "My Account",
+    "editProfile": "Edit Profile",
+    "myPlaces": "My Places",
+    "paymentMethods": "Payment Methods",
+    "rideHistory": "Ride History",
+    "settings": "Settings",
+    "help": "Help",
+    "about": "About",
+    "logout": "Logout",
+    "deleteAccount": "Delete Account"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "location": "Location",
+    "darkMode": "Dark Mode",
+    "privacy": "Privacy"
+  },
+  "cities": {
+    "casablanca": "Casablanca",
+    "marrakech": "Marrakech",
+    "rabat": "Rabat",
+    "tangier": "Tangier",
+    "fes": "Fes",
+    "agadir": "Agadir",
+    "meknes": "Meknes",
+    "oujda": "Oujda"
+  },
+  "vehicleTypes": {
+    "petitTaxi": "Petit Taxi",
+    "grandTaxi": "Grand Taxi",
+    "premium": "Premium",
+    "airport": "Airport Taxi"
+  },
+  "errors": {
+    "network": "Network error",
+    "server": "Server error",
+    "location": "Unable to locate",
+    "permission": "Permission required"
+  },
+  "time": {
+    "now": "Now",
+    "minutes": "min",
+    "hours": "h",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "currency": {
+    "mad": "MAD",
+    "symbol": "DH"
+  }
+}

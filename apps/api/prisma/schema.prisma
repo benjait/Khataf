@@ -1,0 +1,790 @@
+// Khattaf Database Schema
+// خطاف - Moroccan Ride-Hailing Platform
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+// ==================== USERS ====================
+
+enum UserRole {
+  PASSENGER
+  DRIVER
+  ADMIN
+  SUPPORT
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  BANNED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+model User {
+  id                 String     @id @default(cuid())
+  phone              String     @unique
+  phoneVerified      Boolean    @default(false)
+  email              String?    @unique
+  emailVerified      Boolean    @default(false)
+  passwordHash       String?
+
+  // Profile
+  firstName          String
+  firstNameAr        String?    // Arabic name
+  lastName           String
+  lastNameAr         String?    // Arabic name
+  avatar             String?
+  gender             Gender?
+  dateOfBirth        DateTime?
+
+  // Location
+  city               String?    // Current city
+  preferredLanguage  String     @default("ar-MA") // ar-MA, fr, en
+
+  role               UserRole   @default(PASSENGER)
+  status             UserStatus @default(PENDING_VERIFICATION)
+
+  // Trust & Safety
+  trustScore         Float      @default(5.0)
+  totalRatings       Int        @default(0)
+
+  // Timestamps
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  lastActiveAt       DateTime   @default(now())
+
+  // Relations
+  passenger          Passenger?
+  driver             Driver?
+  sessions           Session[]
+  notifications      Notification[]
+  emergencyContacts  EmergencyContact[]
+
+  @@index([phone])
+  @@index([city])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token        String   @unique
+  deviceId     String?
+  deviceType   String?  // ios, android, web
+  deviceName   String?
+  pushToken    String?  // FCM token for push notifications
+  ipAddress    String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([token])
+}
+
+// ==================== PASSENGERS ====================
+
+model Passenger {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Preferences
+  preferWomenDrivers    Boolean  @default(false)
+  preferredPayment      String   @default("cash") // cash, card, cashplus, inwi_money
+
+  // Stats
+  totalRides            Int      @default(0)
+  totalSpent            Float    @default(0)
+  cancelledRides        Int      @default(0)
+
+  // Saved places
+  savedPlaces           SavedPlace[]
+
+  // Rides
+  rides                 Ride[]
+  rideRequests          RideRequest[]
+
+  // Payments
+  paymentMethods        PaymentMethod[]
+  transactions          Transaction[]
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model SavedPlace {
+  id           String    @id @default(cuid())
+  passengerId  String
+  passenger    Passenger @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+
+  name         String    // "Home", "Work", "Gym"
+  nameAr       String?   // Arabic name
+  address      String
+  addressAr    String?
+  latitude     Float
+  longitude    Float
+  placeId      String?   // Google/OSM place ID
+
+  icon         String    @default("location") // home, work, star, etc.
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([passengerId])
+}
+
+// ==================== DRIVERS ====================
+
+enum DriverStatus {
+  PENDING_APPROVAL
+  APPROVED
+  ONLINE
+  OFFLINE
+  ON_RIDE
+  SUSPENDED
+}
+
+enum VehicleType {
+  PETIT_TAXI       // City taxi
+  GRAND_TAXI       // Intercity taxi
+  VTC              // Private hire vehicle
+  PREMIUM          // Luxury vehicle
+}
+
+enum LicenseType {
+  PETIT_TAXI_LICENSE
+  GRAND_TAXI_LICENSE
+  VTC_LICENSE
+}
+
+model Driver {
+  id                    String       @id @default(cuid())
+  userId                String       @unique
+  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // License & Legal
+  licenseType           LicenseType
+  licenseNumber         String       @unique
+  licenseExpiry         DateTime
+  licenseVerified       Boolean      @default(false)
+
+  // National ID
+  nationalId            String?
+  nationalIdVerified    Boolean      @default(false)
+
+  // Status
+  status                DriverStatus @default(PENDING_APPROVAL)
+  isOnline              Boolean      @default(false)
+
+  // Current location (updated in real-time)
+  currentLatitude       Float?
+  currentLongitude      Float?
+  currentCity           String?
+  lastLocationUpdate    DateTime?
+  heading               Float?       // Direction in degrees
+
+  // Vehicle
+  vehicles              Vehicle[]
+  activeVehicleId       String?
+
+  // Stats
+  totalRides            Int          @default(0)
+  totalEarnings         Float        @default(0)
+  totalDistance         Float        @default(0) // in km
+  acceptanceRate        Float        @default(100)
+  cancellationRate      Float        @default(0)
+  averageRating         Float        @default(5.0)
+
+  // Badges
+  badges                DriverBadge[]
+
+  // Rides
+  rides                 Ride[]
+  rideOffers            RideOffer[]
+
+  // Earnings
+  earnings              Earning[]
+
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  @@index([status, isOnline])
+  @@index([currentCity, status])
+}
+
+model Vehicle {
+  id                String      @id @default(cuid())
+  driverId          String
+  driver            Driver      @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  type              VehicleType
+
+  // Vehicle details
+  make              String      // Dacia, Renault, etc.
+  model             String      // Logan, Clio, etc.
+  year              Int
+  color             String
+  colorAr           String?     // Arabic color name
+
+  // Registration
+  plateNumber       String      @unique
+  registrationExpiry DateTime
+
+  // Insurance
+  insuranceNumber   String?
+  insuranceExpiry   DateTime?
+
+  // Photos
+  photoFront        String?
+  photoBack         String?
+  photoInterior     String?
+
+  // Capacity
+  maxPassengers     Int         @default(3) // Petit taxi: 3, Grand taxi: 6
+
+  // Features
+  hasAC             Boolean     @default(true)
+  hasWifi           Boolean     @default(false)
+  acceptsLuggage    Boolean     @default(true)
+  wheelchairAccess  Boolean     @default(false)
+
+  isActive          Boolean     @default(true)
+  isVerified        Boolean     @default(false)
+
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  rides             Ride[]
+
+  @@index([driverId])
+  @@index([type])
+}
+
+enum BadgeType {
+  GOLD_DRIVER       // High rating for 6+ months
+  SAFE_DRIVER       // Zero incidents
+  TOP_RATED         // 4.9+ rating
+  VETERAN           // 1000+ rides
+  WOMEN_FRIENDLY    // Preferred by women passengers
+  TOURIST_FRIENDLY  // Speaks multiple languages
+  NIGHT_OWL         // Active at night
+  EARLY_BIRD        // Active early morning
+}
+
+model DriverBadge {
+  id        String    @id @default(cuid())
+  driverId  String
+  driver    Driver    @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  type      BadgeType
+  earnedAt  DateTime  @default(now())
+
+  @@unique([driverId, type])
+}
+
+// ==================== RIDES ====================
+
+enum RideType {
+  PETIT_TAXI        // City ride
+  GRAND_TAXI        // Intercity
+  AIRPORT           // Airport transfer
+  TOURIST           // Tourist route
+  SCHEDULED         // Pre-booked
+}
+
+enum RideStatus {
+  REQUESTED         // Passenger requested
+  SEARCHING         // Looking for drivers
+  DRIVER_ASSIGNED   // Driver accepted
+  DRIVER_ARRIVING   // Driver on the way
+  ARRIVED           // Driver at pickup
+  IN_PROGRESS       // Ride started
+  COMPLETED         // Ride finished
+  CANCELLED         // Cancelled by passenger/driver
+  NO_DRIVERS        // No drivers available
+}
+
+enum CancellationReason {
+  PASSENGER_CHANGED_MIND
+  DRIVER_TOO_FAR
+  DRIVER_NOT_RESPONDING
+  DRIVER_CANCELLED
+  DRIVER_WRONG_VEHICLE
+  PRICE_TOO_HIGH
+  FOUND_ALTERNATIVE
+  EMERGENCY
+  OTHER
+}
+
+model RideRequest {
+  id                  String      @id @default(cuid())
+  passengerId         String
+  passenger           Passenger   @relation(fields: [passengerId], references: [id])
+
+  type                RideType    @default(PETIT_TAXI)
+
+  // Pickup
+  pickupAddress       String
+  pickupAddressAr     String?
+  pickupLatitude      Float
+  pickupLongitude     Float
+  pickupPlaceId       String?
+
+  // Dropoff
+  dropoffAddress      String
+  dropoffAddressAr    String?
+  dropoffLatitude     Float
+  dropoffLongitude    Float
+  dropoffPlaceId      String?
+
+  // Additional stops
+  stops               Json?       // Array of intermediate stops
+
+  // Pricing
+  estimatedDistance   Float       // in km
+  estimatedDuration   Int         // in minutes
+  suggestedPrice      Float       // AI-suggested fair price
+  minPrice            Float       // Minimum acceptable
+  maxPrice            Float       // Maximum shown
+  passengerOffer      Float?      // What passenger is willing to pay
+
+  // Preferences
+  passengers          Int         @default(1)
+  hasLuggage          Boolean     @default(false)
+  preferWomenDriver   Boolean     @default(false)
+  preferredPayment    String      @default("cash")
+  notes               String?
+  notesAr             String?
+
+  // Scheduling
+  isScheduled         Boolean     @default(false)
+  scheduledTime       DateTime?
+
+  status              RideStatus  @default(REQUESTED)
+
+  // Offers from drivers
+  offers              RideOffer[]
+
+  // Final ride
+  ride                Ride?
+
+  expiresAt           DateTime    // Request expires after X minutes
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  @@index([passengerId])
+  @@index([status])
+  @@index([pickupLatitude, pickupLongitude])
+}
+
+model RideOffer {
+  id              String      @id @default(cuid())
+  requestId       String
+  request         RideRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  driverId        String
+  driver          Driver      @relation(fields: [driverId], references: [id])
+
+  offeredPrice    Float
+  estimatedArrival Int        // minutes to pickup
+  message         String?     // Optional message to passenger
+  messageAr       String?
+
+  isAccepted      Boolean     @default(false)
+  isRejected      Boolean     @default(false)
+
+  createdAt       DateTime    @default(now())
+  expiresAt       DateTime
+
+  @@index([requestId])
+  @@index([driverId])
+}
+
+model Ride {
+  id                  String             @id @default(cuid())
+  requestId           String?            @unique
+  request             RideRequest?       @relation(fields: [requestId], references: [id])
+
+  passengerId         String
+  passenger           Passenger          @relation(fields: [passengerId], references: [id])
+  driverId            String
+  driver              Driver             @relation(fields: [driverId], references: [id])
+  vehicleId           String
+  vehicle             Vehicle            @relation(fields: [vehicleId], references: [id])
+
+  type                RideType
+  status              RideStatus         @default(DRIVER_ASSIGNED)
+
+  // Route
+  pickupAddress       String
+  pickupLatitude      Float
+  pickupLongitude     Float
+  dropoffAddress      String
+  dropoffLatitude     Float
+  dropoffLongitude    Float
+
+  // Actual route taken
+  routePolyline       String?            // Encoded polyline
+  routeWaypoints      Json?              // Array of coordinates
+
+  // Times
+  driverAssignedAt    DateTime           @default(now())
+  driverArrivedAt     DateTime?
+  rideStartedAt       DateTime?
+  rideCompletedAt     DateTime?
+
+  // Distance & Duration
+  estimatedDistance   Float              // km
+  estimatedDuration   Int                // minutes
+  actualDistance      Float?
+  actualDuration      Int?
+
+  // Pricing
+  agreedPrice         Float
+  finalPrice          Float?
+  priceBreakdown      Json?              // Base, distance, time, etc.
+
+  // Payment
+  paymentMethod       String             @default("cash")
+  paymentStatus       String             @default("pending")
+
+  // Cancellation
+  cancelledAt         DateTime?
+  cancelledBy         String?            // passenger or driver
+  cancellationReason  CancellationReason?
+
+  // Ratings
+  passengerRating     Float?
+  passengerReview     String?
+  driverRating        Float?
+  driverReview        String?
+
+  // Safety
+  safetyIncident      SafetyIncident?
+  tripRecorded        Boolean            @default(false)
+  sharedWithContacts  Boolean            @default(false)
+
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  transaction         Transaction?
+
+  @@index([passengerId])
+  @@index([driverId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ==================== SAFETY ====================
+
+model EmergencyContact {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name      String
+  phone     String
+  relation  String   // Family, Friend, etc.
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+enum IncidentType {
+  SOS_TRIGGERED
+  ROUTE_DEVIATION
+  UNSAFE_DRIVING
+  HARASSMENT
+  ACCIDENT
+  OTHER
+}
+
+enum IncidentStatus {
+  REPORTED
+  INVESTIGATING
+  RESOLVED
+  ESCALATED
+}
+
+model SafetyIncident {
+  id          String         @id @default(cuid())
+  rideId      String         @unique
+  ride        Ride           @relation(fields: [rideId], references: [id])
+
+  type        IncidentType
+  status      IncidentStatus @default(REPORTED)
+
+  description String?
+  latitude    Float?
+  longitude   Float?
+
+  reportedBy  String         // passenger or driver
+  reportedAt  DateTime       @default(now())
+  resolvedAt  DateTime?
+  resolution  String?
+
+  @@index([status])
+}
+
+// ==================== PAYMENTS ====================
+
+enum PaymentMethodType {
+  CASH
+  CARD
+  CASHPLUS
+  INWI_MONEY
+  WALLET
+}
+
+model PaymentMethod {
+  id            String            @id @default(cuid())
+  passengerId   String
+  passenger     Passenger         @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+
+  type          PaymentMethodType
+
+  // For cards
+  cardLast4     String?
+  cardBrand     String?
+  cardExpiry    String?
+  cardToken     String?           // Payment gateway token
+
+  // For mobile wallets
+  walletPhone   String?
+  walletId      String?
+
+  isDefault     Boolean           @default(false)
+  isVerified    Boolean           @default(false)
+
+  createdAt     DateTime          @default(now())
+
+  @@index([passengerId])
+}
+
+enum TransactionType {
+  RIDE_PAYMENT
+  TIP
+  REFUND
+  WALLET_TOPUP
+  WALLET_WITHDRAWAL
+  PROMO_CREDIT
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model Transaction {
+  id            String            @id @default(cuid())
+  passengerId   String
+  passenger     Passenger         @relation(fields: [passengerId], references: [id])
+
+  rideId        String?           @unique
+  ride          Ride?             @relation(fields: [rideId], references: [id])
+
+  type          TransactionType
+  status        TransactionStatus @default(PENDING)
+
+  amount        Float
+  currency      String            @default("MAD")
+
+  paymentMethod PaymentMethodType
+  gatewayRef    String?           // Payment gateway reference
+
+  createdAt     DateTime          @default(now())
+  completedAt   DateTime?
+
+  @@index([passengerId])
+  @@index([status])
+}
+
+model Earning {
+  id           String   @id @default(cuid())
+  driverId     String
+  driver       Driver   @relation(fields: [driverId], references: [id])
+
+  rideId       String?
+
+  grossAmount  Float
+  commission   Float    // Khattaf commission
+  netAmount    Float
+
+  isPaid       Boolean  @default(false)
+  paidAt       DateTime?
+
+  createdAt    DateTime @default(now())
+
+  @@index([driverId])
+  @@index([isPaid])
+}
+
+// ==================== NOTIFICATIONS ====================
+
+enum NotificationType {
+  RIDE_REQUEST
+  RIDE_ACCEPTED
+  DRIVER_ARRIVING
+  RIDE_STARTED
+  RIDE_COMPLETED
+  PAYMENT_RECEIVED
+  PROMO
+  SAFETY_ALERT
+  SYSTEM
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type      NotificationType
+  title     String
+  titleAr   String?
+  body      String
+  bodyAr    String?
+  data      Json?
+
+  isRead    Boolean          @default(false)
+
+  createdAt DateTime         @default(now())
+
+  @@index([userId, isRead])
+}
+
+// ==================== PRICING ====================
+
+model PricingZone {
+  id             String   @id @default(cuid())
+  city           String
+  name           String   // Zone name
+
+  // Coordinates (polygon)
+  boundaries     Json     // GeoJSON polygon
+
+  // Pricing
+  baseFare       Float    @default(7)     // Starting fare in MAD
+  pricePerKm     Float    @default(3)     // Per kilometer
+  pricePerMin    Float    @default(0.5)   // Per minute (traffic)
+  minimumFare    Float    @default(10)    // Minimum fare
+
+  // Peak pricing multipliers
+  peakMultiplier Float    @default(1.3)
+  nightMultiplier Float   @default(1.5)   // 10 PM - 6 AM
+
+  isActive       Boolean  @default(true)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([city])
+}
+
+model Promo {
+  id              String   @id @default(cuid())
+  code            String   @unique
+
+  description     String
+  descriptionAr   String?
+
+  discountType    String   // percentage, fixed
+  discountValue   Float
+  maxDiscount     Float?   // Cap for percentage discounts
+
+  minRideAmount   Float?
+
+  usageLimit      Int?     // Total uses allowed
+  usageCount      Int      @default(0)
+  perUserLimit    Int      @default(1)
+
+  validFrom       DateTime
+  validUntil      DateTime
+
+  cities          String[] // Empty = all cities
+  rideTypes       String[] // Empty = all types
+
+  isActive        Boolean  @default(true)
+
+  createdAt       DateTime @default(now())
+
+  @@index([code])
+  @@index([validUntil])
+}
+
+// ==================== CITIES & ROUTES ====================
+
+model City {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  nameAr          String
+  nameFr          String
+
+  // Taxi color (for branding)
+  taxiColor       String   // hex color
+
+  // Bounds
+  centerLatitude  Float
+  centerLongitude Float
+  radius          Float    // km from center
+
+  // Settings
+  isActive        Boolean  @default(true)
+  hasGrandTaxi    Boolean  @default(true)
+  hasPetitTaxi    Boolean  @default(true)
+
+  // Popular destinations
+  popularPlaces   PopularPlace[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model PopularPlace {
+  id          String @id @default(cuid())
+  cityId      String
+  city        City   @relation(fields: [cityId], references: [id])
+
+  name        String
+  nameAr      String
+  nameFr      String
+
+  latitude    Float
+  longitude   Float
+
+  category    String // airport, train_station, landmark, mall, hospital
+  icon        String
+
+  @@index([cityId])
+}
+
+model InterCityRoute {
+  id              String @id @default(cuid())
+
+  fromCity        String
+  toCity          String
+
+  distance        Float  // km
+  estimatedTime   Int    // minutes
+
+  baseFare        Float
+  pricePerPerson  Float  // Grand taxi pricing
+
+  isPopular       Boolean @default(false)
+
+  @@unique([fromCity, toCity])
+}

@@ -1,0 +1,197 @@
+{
+  "app": {
+    "name": "خطاف",
+    "tagline": "توصل بالسلامة"
+  },
+  "common": {
+    "loading": "صبر شوية...",
+    "error": "وقع مشكل",
+    "retry": "عاود",
+    "cancel": "ألغي",
+    "confirm": "أكد",
+    "save": "حفظ",
+    "done": "تم",
+    "next": "التالي",
+    "back": "رجع",
+    "search": "قلب",
+    "close": "سد",
+    "yes": "أه",
+    "no": "لا",
+    "ok": "واخا",
+    "continue": "كمل"
+  },
+  "auth": {
+    "welcome": "مرحبا بيك فخطاف",
+    "phoneNumber": "رقم التيليفون",
+    "phoneHint": "دخل الرقم ديالك",
+    "phonePlaceholder": "06XX XXX XXX",
+    "sendCode": "صيفط الكود",
+    "verifyCode": "دخل الكود",
+    "codeHint": "صيفطنا ليك كود على {{phone}}",
+    "codePlaceholder": "X X X X X X",
+    "verify": "تحقق",
+    "resendCode": "ما وصلنيش؟ عاود صيفط",
+    "resendIn": "عاود صيفط بعد {{seconds}} ثانية",
+    "invalidPhone": "الرقم ما صحيحش",
+    "invalidCode": "الكود ما صحيحش"
+  },
+  "register": {
+    "title": "عمر الحساب ديالك",
+    "firstName": "السمية",
+    "lastName": "النسب",
+    "email": "الإيميل (اختياري)",
+    "gender": "الجنس",
+    "male": "راجل",
+    "female": "مرا",
+    "language": "اللغة",
+    "complete": "كمل التسجيل"
+  },
+  "home": {
+    "greeting": "أهلا {{name}}",
+    "whereToGo": "فين غادي؟",
+    "searchPlaceholder": "قلب على بلاصة...",
+    "currentLocation": "البلاصة ديالي",
+    "savedPlaces": "البلايص المحفوظة",
+    "recentPlaces": "آخر البلايص",
+    "home": "الدار",
+    "work": "الخدمة",
+    "addPlace": "زيد بلاصة"
+  },
+  "ride": {
+    "requestRide": "طلب طاكسي",
+    "pickupLocation": "فين نجيك؟",
+    "dropoffLocation": "فين غادي؟",
+    "estimatedPrice": "التمن التقريبي",
+    "suggestedPrice": "التمن المقترح",
+    "yourOffer": "العرض ديالك",
+    "distance": "المسافة",
+    "duration": "الوقت",
+    "findDriver": "قلب على سياقة",
+    "searching": "كنقلبو على سياقة...",
+    "noDrivers": "مكاينش سياقة دابا، عاود من بعد",
+    "driverFound": "لقينا سياقة!",
+    "driverArriving": "السياقة جاي...",
+    "driverArrived": "السياقة وصل!",
+    "inProgress": "فالطريق",
+    "completed": "وصلتي!",
+    "cancelled": "تم الإلغاء",
+    "eta": "غادي يوصل فـ {{minutes}} دقيقة",
+    "passengers": "عدد الركاب",
+    "luggage": "عندي باكاج",
+    "preferWomen": "بغيت سياقة مرا"
+  },
+  "driver": {
+    "driver": "السياقة",
+    "rating": "التقييم",
+    "trips": "رحلة",
+    "vehicle": "السيارة",
+    "plateNumber": "الماتريكيل",
+    "callDriver": "عيط للسياقة",
+    "messageDriver": "راسل السياقة",
+    "cancel": "ألغي الرحلة"
+  },
+  "offers": {
+    "title": "عروض السياقين",
+    "offer": "عرض",
+    "accept": "قبل",
+    "decline": "رفض",
+    "price": "التمن",
+    "arrival": "الوصول",
+    "noOffers": "مازال ما جانا حتى عرض",
+    "waiting": "كنتسناو العروض..."
+  },
+  "payment": {
+    "title": "الدفع",
+    "cash": "كاش",
+    "card": "كارطة",
+    "cashplus": "كاش بلوس",
+    "inwiMoney": "إنوي موني",
+    "wallet": "المحفظة",
+    "addCard": "زيد كارطة",
+    "total": "المجموع",
+    "tip": "البقشيش",
+    "receipt": "الفاتورة"
+  },
+  "safety": {
+    "title": "السلامة",
+    "shareRide": "شارك الرحلة",
+    "shareWith": "شارك مع",
+    "emergencyContacts": "جهات الطوارئ",
+    "addContact": "زيد جهة اتصال",
+    "sos": "طوارئ SOS",
+    "sosConfirm": "واش بصح بغيت تطلب المساعدة؟",
+    "sosTriggered": "تم إرسال طلب المساعدة",
+    "tripRecording": "تسجيل الرحلة",
+    "recordTrip": "سجل الرحلة",
+    "womenDrivers": "سياقات نساء",
+    "trustedDriver": "سياقة موثوق"
+  },
+  "rating": {
+    "title": "قيم الرحلة",
+    "howWas": "كيف كانت الرحلة؟",
+    "comment": "شنو بغيتي تقول؟",
+    "commentPlaceholder": "اكتب تعليق (اختياري)",
+    "submit": "صيفط التقييم",
+    "thanks": "شكرا على التقييم!"
+  },
+  "history": {
+    "title": "الرحلات السابقة",
+    "noRides": "مازال ما درتي حتى رحلة",
+    "completed": "مكتملة",
+    "cancelled": "ملغية",
+    "viewDetails": "شوف التفاصيل"
+  },
+  "profile": {
+    "title": "الحساب ديالي",
+    "editProfile": "عدل الملف",
+    "myPlaces": "البلايص ديالي",
+    "paymentMethods": "طرق الدفع",
+    "rideHistory": "تاريخ الرحلات",
+    "settings": "الإعدادات",
+    "help": "المساعدة",
+    "about": "على خطاف",
+    "logout": "خرج",
+    "deleteAccount": "حذف الحساب"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "اللغة",
+    "notifications": "الإشعارات",
+    "location": "الموقع",
+    "darkMode": "الوضع الليلي",
+    "privacy": "الخصوصية"
+  },
+  "cities": {
+    "casablanca": "الدار البيضاء",
+    "marrakech": "مراكش",
+    "rabat": "الرباط",
+    "tangier": "طنجة",
+    "fes": "فاس",
+    "agadir": "أكادير",
+    "meknes": "مكناس",
+    "oujda": "وجدة"
+  },
+  "vehicleTypes": {
+    "petitTaxi": "طاكسي صغير",
+    "grandTaxi": "طاكسي كبير",
+    "premium": "بريميوم",
+    "airport": "طاكسي المطار"
+  },
+  "errors": {
+    "network": "مشكل فالإنترنت",
+    "server": "مشكل فالسيرفر",
+    "location": "ما قدرناش نلقاو البلاصة ديالك",
+    "permission": "خاصك تعطينا الإذن"
+  },
+  "time": {
+    "now": "دابا",
+    "minutes": "دقيقة",
+    "hours": "ساعة",
+    "today": "اليوم",
+    "yesterday": "البارح"
+  },
+  "currency": {
+    "mad": "درهم",
+    "symbol": "د.م."
+  }
+}
